@@ -25,6 +25,7 @@ A simple Library Management System built with **ASP.NET Core**. The project aims
 
 - [.NET SDK](https://dotnet.microsoft.com/download)
 - [MySQL Server](https://dev.mysql.com/downloads/mysql/)
+- Entity Framework Core CLI 9 (`dotnet tool install --global dotnet-ef --version 9.0.0`)
 - An IDE such as [Visual Studio](https://visualstudio.microsoft.com/) or [Visual Studio Code](https://code.visualstudio.com/)
 
 ### Installation
@@ -41,7 +42,14 @@ A simple Library Management System built with **ASP.NET Core**. The project aims
    cd LibraryMS
    ```
 
-3. Configure your MySQL connection string in `.env`.
+3. In development, configure your MySQL connection string in `.env`:
+
+   ```dotenv
+   ConnectionStrings__DefaultConnection=Server=localhost;Port=3306;Database=libraryms;User=root;Password=your-password
+   ```
+
+   The `.env` file is loaded only in the Development environment. In other environments, provide
+   `ConnectionStrings__DefaultConnection` through the process environment or deployment secret store.
 
 4. Apply Entity Framework migrations:
 
