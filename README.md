@@ -63,10 +63,16 @@ A simple Library Management System built with **ASP.NET Core**. The project aims
    dotnet run
    ```
 
-6. Access the API through Swagger (if enabled):
+6. In Development, open Swagger UI at:
 
    ```text
-   https://localhost:<port>/swagger
+   http://localhost:5014/swagger
+   ```
+
+   The generated Swagger document is available at:
+
+   ```text
+   http://localhost:5014/swagger/v1/swagger.json
    ```
 
 ## 📄 License
