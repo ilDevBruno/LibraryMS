@@ -1,3 +1,4 @@
+using LibraryMS.Source.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
@@ -10,12 +11,6 @@ public class User
     public required string Email { get; set; }
     public required string PasswordHash { get; set; }
     public UserRole Role { get; set; } = UserRole.User;
-}
-
-public enum UserRole
-{
-    User,
-    Admin
 }
 
 public class UserConfiguration : IEntityTypeConfiguration<User>
