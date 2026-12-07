@@ -33,7 +33,7 @@ A simple Library Management System built with **ASP.NET Core**. The project aims
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/your-username/LibraryMS.git
+   git clone https://github.com/ilDevBruno/LibraryMS
    ```
 
 2. Navigate to the project directory:
