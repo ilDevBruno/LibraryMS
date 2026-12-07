@@ -75,6 +75,14 @@ A simple Library Management System built with **ASP.NET Core**. The project aims
    http://localhost:5014/swagger/v1/swagger.json
    ```
 
+## Testing
+
+Tests live in the root `Tests` directory in their own project:
+
+```bash
+dotnet test
+```
+
 ## 📄 License
 
 This project is open-source and available under the [MIT License](LICENSE).
