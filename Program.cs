@@ -1,6 +1,5 @@
 using DotNetEnv;
-using LibraryMS.Source.Infraestructure;
-using Microsoft.EntityFrameworkCore;
+using LibraryMS.Source.Infraestructure.Extensions;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,17 +13,8 @@ if (builder.Environment.IsDevelopment())
     }
 }
 
-var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
-    ?? throw new InvalidOperationException("Connection string 'DefaultConnection' is not configured.");
-
-builder.Services.AddDbContext<AppDbContext>(options =>
-{
-    options.UseMySql(
-            connectionString,
-            ServerVersion.AutoDetect(connectionString)
-        );
-    options.UseLowerCaseNamingConvention();
-});
+builder.Services.AddDatabase(builder.Configuration);
+builder.Services.AddServices();
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();

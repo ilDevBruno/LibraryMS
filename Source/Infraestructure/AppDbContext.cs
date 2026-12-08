@@ -1,9 +1,11 @@
 using Microsoft.EntityFrameworkCore;
 using LibraryMS.Source.Domain.Models;
+using LibraryMS.Source.Application.Contracts.Persistence;
 
 namespace LibraryMS.Source.Infraestructure;
 
-public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(options)
+public class AppDbContext(DbContextOptions<AppDbContext> options)
+    : DbContext(options), IUnitOfWork
 {
     public DbSet<Book> Books => Set<Book>();
     public DbSet<Genre> Genres => Set<Genre>();
