@@ -26,18 +26,13 @@ public static class ServiceCollectionExtensions
         return services;
     }
 
-    public static IServiceCollection AddServices(this IServiceCollection services)
+    public static IServiceCollection AddRepositories(this IServiceCollection services)
     {
         services.AddScoped<IUnitOfWork>(serviceProvider =>
             serviceProvider.GetRequiredService<AppDbContext>());
 
-        AddRepositories(services);
+        services.AddScoped(typeof(IRepository<>), typeof(EfRepository<>));
 
         return services;
-    }
-
-    private static void AddRepositories(IServiceCollection services)
-    {
-        services.AddScoped(typeof(IRepository<>), typeof(EfRepository<>));
     }
 }
